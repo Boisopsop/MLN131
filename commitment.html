@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cam kết AI & Liêm chính học thuật | MLN131</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#B91C1C', 'primary-dark': '#991B1B' },
+          fontFamily: { heading: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .logo-brand { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem 0.5rem 0.5rem; margin: -0.5rem 0 -0.5rem -1rem; background: transparent; border-radius: 0 0.5rem 0.5rem 0; text-decoration: none; color: #fff; }
+    .logo-brand:hover { color: #fff; }
+    .logo-brand .logo-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+    .logo-brand .logo-text { text-align: left; line-height: 1.25; }
+    .logo-brand .logo-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .logo-brand .logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 400; margin-top: 0.1rem; }
+    .nav-link { color: #fff; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s ease, color 0.2s ease; }
+    .nav-link:hover { background: rgba(253, 224, 71, 0.95); color: #1a1a1a; }
+    .nav-link.nav-active { background: #FDB813; color: #1a1a1a; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+  <!-- NAVBAR: đỏ đậm, hover/active vàng nổi bật -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#7f1d1d] border-b-2 border-[#991b1b] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="logo-brand">
+          <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+          <span class="logo-text">
+            <span class="logo-title font-heading">MLN131</span>
+            <span class="logo-sub block">Gia đình trong thời kỳ quá độ lên XHCN</span>
+          </span>
+        </a>
+        <div class="flex gap-1 sm:gap-2 text-sm sm:text-base">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="learn.html" class="nav-link">Nội dung</a>
+          <a href="game.html" class="nav-link">Trò chơi</a>
+          <a href="quiz.html" class="nav-link">Trắc nghiệm</a>
+          <a href="commitment.html" class="nav-link nav-active">Cam kết AI</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <header class="text-center mb-16 reveal">
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Cam kết AI & Liêm chính học thuật</h1>
+        <p class="text-lg text-gray-600">Minh bạch về việc sử dụng công cụ AI trong quá trình xây dựng sản phẩm học tập.</p>
+      </header>
+
+      <!-- Mục 1: AI đã sử dụng -->
+      <section class="mb-16 reveal">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden card-hover">
+          <div class="bg-primary text-white px-8 py-4">
+            <h2 class="font-heading text-2xl font-bold flex items-center gap-2">
+              <i class="fas fa-robot"></i> Mục 1: AI đã sử dụng
+            </h2>
+          </div>
+          <div class="p-8 space-y-6">
+            <p class="text-gray-600 leading-relaxed">Trong quá trình xây dựng website học tập này, các công cụ trí tuệ nhân tạo (AI) đã được sử dụng có chủ đích cho từng khâu cụ thể, nhằm nâng cao hiệu quả và chất lượng sản phẩm trong khi vẫn đảm bảo tính chính xác về mặt học thuật và chính trị.</p>
+            <ul class="space-y-6">
+              <li class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                <span class="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700">
+                  <i class="fas fa-book-open text-xl"></i>
+                </span>
+                <div>
+                  <h3 class="font-heading font-semibold text-gray-900 mb-1">NotebookLM</h3>
+                  <p class="text-gray-600 text-sm leading-relaxed">Được sử dụng cho bước <strong>tìm kiếm và soạn thảo nội dung</strong>: khai thác tài liệu tham khảo, tổng hợp ý chính từ giáo trình và văn bản LLCT, từ đó xây dựng bộ nội dung bài học (các khối kiến thức) làm nền tảng cho toàn bộ trang học tập, trò chơi và trắc nghiệm.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                <span class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+                  <i class="fas fa-palette text-xl"></i>
+                </span>
+                <div>
+                  <h3 class="font-heading font-semibold text-gray-900 mb-1">ChatGPT</h3>
+                  <p class="text-gray-600 text-sm leading-relaxed">Được sử dụng để <strong>chỉnh sửa lại bố cục sản phẩm</strong> và <strong>tạo hình ảnh/minh họa</strong>: gợi ý cấu trúc trang, luồng nội dung, và hỗ trợ tạo các hình ảnh minh họa phù hợp với chủ đề giáo dục (nếu có), giúp giao diện rõ ràng và dễ tiếp cận hơn cho sinh viên.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                <span class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">
+                  <i class="fas fa-code text-xl"></i>
+                </span>
+                <div>
+                  <h3 class="font-heading font-semibold text-gray-900 mb-1">Copilot & Gemini</h3>
+                  <p class="text-gray-600 text-sm leading-relaxed">Được sử dụng chủ yếu cho <strong>hỗ trợ kỹ thuật</strong>: viết và chỉnh sửa mã nguồn (HTML, CSS, JavaScript), gợi ý component, xử lý lỗi và tối ưu giao diện responsive, đảm bảo website chạy ổn định trên nhiều thiết bị và trình duyệt.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mục 2: Cam kết Liêm chính học thuật -->
+      <section class="reveal">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden card-hover">
+          <div class="bg-gray-800 text-white px-8 py-4">
+            <h2 class="font-heading text-2xl font-bold flex items-center gap-2">
+              <i class="fas fa-shield-alt"></i> Mục 2: Cam kết Liêm chính học thuật
+            </h2>
+          </div>
+          <div class="p-8 space-y-6">
+            <div class="p-5 rounded-xl bg-primary/5 border-l-4 border-primary">
+              <p class="font-semibold text-gray-900 mb-2">Cam kết:</p>
+              <p class="text-gray-700 italic">"AI chỉ hỗ trợ về phần thực thi, không thay thế cho tất cả quá trình."</p>
+            </div>
+            <p class="text-gray-600 leading-relaxed">Sinh viên chịu trách nhiệm nội dung học thuật và đạo đức học tập. Có <strong>phân định rõ ràng</strong> giữa phần do AI tạo ra (output) và phần do sinh viên tự chỉnh sửa, biên soạn hoặc kiểm chứng.</p>
+            <div class="p-5 rounded-xl bg-gray-50 border border-gray-200">
+              <p class="font-semibold text-gray-900 mb-2">Đối chiếu nguồn:</p>
+              <p class="text-gray-700">Mọi thông tin chính trị – triết học trong website đều được <strong>kiểm chứng qua giáo trình LLCT</strong> và <strong>văn bản chính thống</strong>, đảm bảo tính chính xác và phù hợp với chương trình đào tạo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER (3 cột + copyright) -->
+  <footer class="bg-[#F8F9FA] text-gray-700 pt-12 pb-8 px-4 mt-16 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">MLN131</h3>
+          <p class="text-sm leading-relaxed text-gray-600">Nền tảng học tập tương tác về vấn đề gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội — giúp sinh viên nắm vững thiết chế gia đình, chức năng và phương hướng xây dựng.</p>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên kết nhanh</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition">Trang chủ</a></li>
+            <li><a href="learn.html" class="hover:text-primary transition">Nội dung</a></li>
+            <li><a href="game.html" class="hover:text-primary transition">Trò chơi</a></li>
+            <li><a href="quiz.html" class="hover:text-primary transition">Trắc nghiệm</a></li>
+            <li><a href="commitment.html" class="hover:text-primary transition">Cam kết AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên hệ</h3>
+          <div class="flex gap-3">
+            <a href="mailto:support@example.edu.vn" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-600 pt-6">© 2026 MLN131. Dành cho sinh viên Việt Nam ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>

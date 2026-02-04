@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gia Đình Trong Thời Kỳ Quá Độ | Học Triết Học</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#B91C1C',
+            'primary-dark': '#991B1B',
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    /* Logo MLN131 đồng bộ với navbar: cùng màu nền, không khung trắng riêng */
+    .logo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      margin: -0.5rem 0 -0.5rem -1rem;
+      background: transparent;
+      border-radius: 0 0.5rem 0.5rem 0;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-brand:hover { color: #fff; }
+    .logo-brand .logo-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.5rem;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .logo-brand .logo-text { text-align: left; line-height: 1.25; }
+    .logo-brand .logo-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .logo-brand .logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 400; margin-top: 0.1rem; }
+    /* Nav link: hover/active nổi bật như ảnh mẫu — vàng khi trỏ vào */
+    .nav-link { color: #fff; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s ease, color 0.2s ease; }
+    .nav-link:hover { background: rgba(253, 224, 71, 0.95); color: #1a1a1a; }
+    .nav-link.nav-active { background: #FDB813; color: #1a1a1a; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .card-lift { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(185, 28, 28, 0.12); }
+    #chatbot-box { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    #chatbot-box:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(185, 28, 28, 0.18); }
+    .chat-msg { max-width: 85%; }
+    .fab-chat { background: linear-gradient(135deg, #ea580c 0%, #B91C1C 100%); box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .fab-chat:hover { transform: scale(1.06); box-shadow: 0 8px 24px rgba(185, 28, 28, 0.45); }
+    /* Hero: nền sáng hơn — ảnh B&W mờ + overlay đỏ nâu nhạt (trầm → sáng) */
+    .hero-bg { position: relative; overflow: hidden; }
+    .hero-bg .hero-img {
+      position: absolute; inset: 0;
+      background-color: #a85c4a;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      filter: blur(4px) brightness(0.7) grayscale(0.4);
+      transform: scale(1.08);
+    }
+    .hero-bg .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(140, 70, 55, 0.72) 0%,
+        rgba(160, 85, 65, 0.65) 40%,
+        rgba(175, 95, 75, 0.58) 70%,
+        rgba(190, 110, 85, 0.52) 100%);
+    }
+    @media (max-width: 768px) { .hero-bg .hero-img { background-attachment: scroll; } }
+  </style>
+</head>
+<body class="bg-[#faf9f7] text-gray-800 antialiased">
+  <!-- Nền trang: beige nhạt, có chiều sâu như ảnh ví dụ -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-amber-50/70 via-[#fdfcfa] to-stone-100/80" aria-hidden="true"></div>
+  <div class="relative z-10">
+  <!-- ========== NAVBAR: đỏ đậm, link trắng, hover/active vàng nổi bật (như ảnh mẫu) ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#7f1d1d] border-b-2 border-[#991b1b] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="logo-brand">
+          <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+          <span class="logo-text">
+            <span class="logo-title font-heading">MLN131</span>
+            <span class="logo-sub block">Gia đình trong thời kỳ quá độ lên XHCN</span>
+          </span>
+        </a>
+        <div class="flex gap-1 sm:gap-2 text-sm sm:text-base">
+          <a href="index.html" class="nav-link nav-active">Trang chủ</a>
+          <a href="learn.html" class="nav-link">Nội dung</a>
+          <a href="game.html" class="nav-link">Trò chơi</a>
+          <a href="quiz.html" class="nav-link">Trắc nghiệm</a>
+          <a href="commitment.html" class="nav-link">Cam kết AI</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION: ảnh gia đình B&W bạn gửi + overlay đỏ nâu ========== -->
+  <section class="hero-bg pt-28 pb-20 px-4 min-h-[72vh] flex items-center relative">
+    <!-- Lớp 1: ảnh nền (đặt ảnh gia đình trắng đen vào assets/hero-bg.png) -->
+    <div class="hero-img" style="background-image: url('assets/hero-bg.png'), url('assets/hero-bg.jpg');"></div>
+    <!-- Lớp 2: gradient đỏ nâu từ trên xuống dưới, chữ trắng rõ -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-5xl mx-auto w-full text-center">
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 reveal leading-tight" style="text-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        Vấn đề gia đình trong thời kỳ quá độ lên xã hội chủ nghĩa
+      </h1>
+      <p class="text-lg sm:text-xl text-white/95 mb-10 max-w-3xl mx-auto reveal reveal-delay-1 leading-relaxed" style="text-shadow: 0 1px 8px rgba(0,0,0,0.25);">
+        Khám phá vai trò của gia đình như một thiết chế xã hội đặc thù, các chức năng cơ bản và sự biến đổi trong bối cảnh hiện đại — qua nội dung học, trò chơi và trắc nghiệm tương tác.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal reveal-delay-2">
+        <a href="learn.html" class="inline-flex items-center justify-center gap-2 bg-[#FDB813] hover:bg-[#facc15] text-gray-900 font-bold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-amber-300">
+          Bắt đầu học <i class="fas fa-arrow-right text-sm"></i>
+        </a>
+        <a href="quiz.html" class="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/20 transition-all duration-300">
+          <i class="fas fa-trophy"></i> Làm Quiz
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LỢI ÍCH HỌC TẬP (3 CARDS) — nền có chiều sâu ========== -->
+  <section class="py-20 px-4 relative">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-14 reveal">Lợi ích khi học chủ đề này</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl shadow-amber-900/5 p-8 border border-amber-900/5 border-l-4 border-l-primary card-lift reveal">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center mb-5">
+            <i class="fas fa-lightbulb text-primary text-2xl"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-gray-900 mb-3">Nắm vững khái niệm</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Hiểu gia đình là thiết chế xã hội đặc thù với những chức năng không thể thay thế — nền tảng triết học cho môn LLCT.</p>
+        </div>
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl shadow-amber-900/5 p-8 border border-amber-900/5 border-l-4 border-l-blue-500 card-lift reveal reveal-delay-1">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center mb-5">
+            <i class="fas fa-sync-alt text-blue-600 text-2xl"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-gray-900 mb-3">Theo dõi biến đổi</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Nắm được sự thay đổi về cấu trúc, quy mô, chức năng và quan hệ gia đình trong thời kỳ quá độ.</p>
+        </div>
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl shadow-amber-900/5 p-8 border border-amber-900/5 border-l-4 border-l-emerald-600 card-lift reveal reveal-delay-2">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-50 flex items-center justify-center mb-5">
+            <i class="fas fa-compass text-emerald-600 text-2xl"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-gray-900 mb-3">Định hướng xây dựng</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Biết phương hướng xây dựng gia đình văn hóa, gắn với sự lãnh đạo của Đảng và phát triển con người toàn diện.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER (3 cột + copyright) ========== -->
+  <footer class="bg-gradient-to-b from-amber-50/80 to-stone-100/90 text-gray-700 pt-12 pb-8 px-4 mt-20 border-t border-amber-900/10 shadow-inner">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">MLN131</h3>
+          <p class="text-sm leading-relaxed text-gray-600">Nền tảng học tập tương tác về vấn đề gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội — giúp sinh viên nắm vững thiết chế gia đình, chức năng và phương hướng xây dựng.</p>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên kết nhanh</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition">Trang chủ</a></li>
+            <li><a href="learn.html" class="hover:text-primary transition">Nội dung</a></li>
+            <li><a href="game.html" class="hover:text-primary transition">Trò chơi</a></li>
+            <li><a href="quiz.html" class="hover:text-primary transition">Trắc nghiệm</a></li>
+            <li><a href="commitment.html" class="hover:text-primary transition">Cam kết AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên hệ</h3>
+          <div class="flex gap-3">
+            <a href="mailto:support@example.edu.vn" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-600 pt-6">© 2026 MLN131. Dành cho sinh viên Việt Nam ❤️</p>
+    </div>
+  </footer>
+  </div>
+  <!-- End wrapper z-10 -->
+
+  <!-- ========== CHATBOT FAB (gradient cam–đỏ) ========== -->
+  <div id="chatbot-trigger" class="fab-chat fixed bottom-6 right-6 w-14 h-14 text-white rounded-full flex items-center justify-center cursor-pointer z-40" title="Hỏi đáp bài học">
+    <i class="fas fa-comments text-xl"></i>
+  </div>
+  <div id="chatbot-box" class="fixed bottom-24 right-6 w-[340px] sm:w-[380px] bg-white rounded-xl shadow-xl border border-gray-200 hidden z-40 flex flex-col max-h-[480px]">
+    <div class="p-4 border-b border-gray-200 bg-primary text-white rounded-t-xl">
+      <h4 class="font-heading font-semibold">Hỏi đáp bài học</h4>
+      <p class="text-xs opacity-90">Trả lời dựa trên nội dung bài học</p>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px] max-h-[320px]">
+      <div class="chat-msg bg-gray-100 rounded-lg p-3 text-sm text-gray-700">
+        Xin chào! Bạn có thể hỏi bất kỳ câu nào về chủ đề <strong>Gia đình trong thời kỳ quá độ lên CNXH</strong>. Tôi chỉ trả lời dựa trên nội dung bài học đã cung cấp.
+      </div>
+    </div>
+    <div class="p-3 border-t border-gray-200">
+      <div class="flex gap-2">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none">
+        <button id="chat-send" class="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg text-sm font-medium transition">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== DỮ LIỆU BÀI HỌC (SOURCE OF TRUTH) cho Chatbot ==========
+    const lessonData = {
+      khaiNiem: "Gia đình là một thiết chế xã hội đặc thù, thực hiện những chức năng quan trọng mà không một cộng đồng nào có thể thay thế hoàn toàn. Về mặt triết học, đây là điều kiện tồn tại của xã hội loài người.",
+      chucNang1: "Chức năng tái sản xuất ra con người: đặc thù nhất, không cộng đồng nào thay thế được; duy trì nòi giống, đáp ứng nhu cầu tâm-sinh lý và cung cấp sức lao động cho xã hội.",
+      chucNang2: "Chức năng nuôi dưỡng, giáo dục: gia đình là trường học đầu tiên, chịu trách nhiệm nuôi dưỡng, dạy dỗ con cái; đóng vai trò quyết định trong việc hình thành nhân cách, đạo đức và lối sống.",
+      chucNang3: "Chức năng kinh tế và tổ chức tiêu dùng: gia đình tham gia sản xuất và tái sản xuất của cải vật chất và sức lao động; đảm bảo đời sống vật chất, tinh thần và là đơn vị tiêu dùng cơ bản.",
+      chucNang4: "Chức năng thỏa mãn nhu cầu tâm sinh lý, tình cảm: đảm bảo sự cân bằng tâm lý, chăm sóc người già, trẻ em; là chỗ dựa tinh thần vững chắc, nơi chia sẻ tình cảm đặc biệt.",
+      bienDoiCauTruc: "Cấu trúc: gia đình đơn (hạt nhân - 2 thế hệ) ngày càng phổ biến ở đô thị và nông thôn. Quy mô thu nhỏ. Tích cực: bình đẳng nam nữ, giảm trọng nam khinh nữ, tôn trọng quyền riêng tư. Thách thức: khoảng cách tinh thần tăng, thiếu gắn kết thế hệ, quan hệ lỏng lẻo hơn.",
+      bienDoiChucNang: "Tái sản xuất: sinh con chủ động hơn, mức sinh giảm. Kinh tế: chuyển sang kinh tế hàng hóa, bộ phận của kinh tế thị trường. Giáo dục: giáo dục xã hội lấn át, vai trò gia đình có xu hướng giảm. Tâm sinh lý: chuyển sang đơn vị tình cảm, nhưng áp lực kinh tế đe dọa hạnh phúc.",
+      quanHe: "Quan hệ vợ chồng: bình đẳng hơn nhưng ly hôn, ly thân, sống thử, ngoại tình gia tăng. Quan hệ thế hệ: mâu thuẫn giữa giá trị truyền thống (người già) và giá trị hiện đại (người trẻ).",
+      phuongHuong: "1) Tăng cường sự lãnh đạo của Đảng, nâng cao nhận thức vai trò gia đình. 2) Đẩy mạnh kinh tế-xã hội, nâng cao đời sống vật chất. 3) Kế thừa giá trị truyền thống, tiếp thu tiến bộ nhân loại. 4) Xây dựng mô hình Gia đình văn hóa, phát triển con người toàn diện."
+    };
+
+    // Từ khóa -> đoạn trả lời (map đơn giản)
+    const keywords = [
+      { keys: ["gia đình", "thiết chế", "khái niệm", "là gì"], text: lessonData.khaiNiem },
+      { keys: ["tái sản xuất", "sinh con", "nòi giống"], text: lessonData.chucNang1 },
+      { keys: ["nuôi dưỡng", "giáo dục", "trường học đầu tiên", "nhân cách"], text: lessonData.chucNang2 },
+      { keys: ["kinh tế", "tiêu dùng", "sản xuất", "đơn vị tiêu dùng"], text: lessonData.chucNang3 },
+      { keys: ["tâm sinh lý", "tình cảm", "cân bằng tâm lý", "chỗ dựa"], text: lessonData.chucNang4 },
+      { keys: ["cấu trúc", "quy mô", "hạt nhân", "đa thế hệ", "biến đổi cấu trúc"], text: lessonData.bienDoiCauTruc },
+      { keys: ["biến đổi chức năng", "kinh tế hàng hóa", "giáo dục xã hội lấn át"], text: lessonData.bienDoiChucNang },
+      { keys: ["quan hệ vợ chồng", "quan hệ thế hệ", "ly hôn", "bình đẳng"], text: lessonData.quanHe },
+      { keys: ["phương hướng", "xây dựng", "gia đình văn hóa", "đảng"], text: lessonData.phuongHuong }
+    ];
+
+    function getChatbotAnswer(question) {
+      const q = question.toLowerCase().trim();
+      if (!q) return "Bạn hãy nhập câu hỏi về nội dung bài học.";
+      for (const k of keywords) {
+        if (k.keys.some(key => q.includes(key)))
+          return k.text;
+      }
+      return "Câu hỏi của bạn chưa nằm trong phạm vi nội dung bài học. Bạn có thể hỏi về: khái niệm gia đình, các chức năng (tái sản xuất, nuôi dưỡng giáo dục, kinh tế, tâm sinh lý), sự biến đổi cấu trúc/quy mô, biến đổi chức năng, quan hệ gia đình, hoặc phương hướng xây dựng gia đình.";
+    }
+
+    // UI Chatbot
+    const trigger = document.getElementById('chatbot-trigger');
+    const box = document.getElementById('chatbot-box');
+    const messagesEl = document.getElementById('chat-messages');
+    const inputEl = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+
+    function appendMsg(text, isUser) {
+      const div = document.createElement('div');
+      div.className = 'chat-msg ' + (isUser ? 'ml-auto bg-primary text-white' : 'bg-gray-100 text-gray-700') + ' rounded-lg p-3 text-sm';
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // Scroll reveal: hiện dần khi cuộn
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 60) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    trigger.addEventListener('click', () => box.classList.toggle('hidden'));
+    sendBtn.addEventListener('click', () => {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      appendMsg(text, true);
+      inputEl.value = '';
+      appendMsg(getChatbotAnswer(text), false);
+    });
+    inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendBtn.click(); });
+  </script>
+</body>
+</html>

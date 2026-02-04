@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trò chơi Ôn tập - Gia đình | Triết học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#B91C1C', 'primary-dark': '#991B1B' },
+          fontFamily: { heading: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .logo-brand { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem 0.5rem 0.5rem; margin: -0.5rem 0 -0.5rem -1rem; background: transparent; border-radius: 0 0.5rem 0.5rem 0; text-decoration: none; color: #fff; }
+    .logo-brand:hover { color: #fff; }
+    .logo-brand .logo-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+    .logo-brand .logo-text { text-align: left; line-height: 1.25; }
+    .logo-brand .logo-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .logo-brand .logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 400; margin-top: 0.1rem; }
+    .nav-link { color: #fff; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s ease, color 0.2s ease; }
+    .nav-link:hover { background: rgba(253, 224, 71, 0.95); color: #1a1a1a; }
+    .nav-link.nav-active { background: #FDB813; color: #1a1a1a; }
+    .drop-zone { transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
+    .drop-zone.drag-over { background: #fef2f2; border-color: #B91C1C; transform: scale(1.02); }
+    .item-dragging { opacity: 0.6; cursor: grabbing; }
+    .zone-card { transition: box-shadow 0.3s ease; }
+    .zone-card:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white text-gray-800 antialiased">
+  <!-- NAVBAR: đỏ đậm, hover/active vàng nổi bật -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#7f1d1d] border-b-2 border-[#991b1b] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="logo-brand">
+          <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+          <span class="logo-text">
+            <span class="logo-title font-heading">MLN131</span>
+            <span class="logo-sub block">Gia đình trong thời kỳ quá độ lên XHCN</span>
+          </span>
+        </a>
+        <div class="flex gap-1 sm:gap-2 text-sm sm:text-base">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="learn.html" class="nav-link">Nội dung</a>
+          <a href="game.html" class="nav-link nav-active">Trò chơi</a>
+          <a href="quiz.html" class="nav-link">Trắc nghiệm</a>
+          <a href="commitment.html" class="nav-link">Cam kết AI</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-3 reveal">Trò chơi Kéo thả</h1>
+      <p class="text-center text-gray-600 mb-10 reveal">Kéo các thẻ vào đúng cột: <strong>Gia đình Truyền thống</strong> hoặc <strong>Gia đình Hiện đại</strong>. Sau đó nhấn "Kiểm tra".</p>
+
+      <!-- 2 Cột -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Cột Truyền thống -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 drop-zone min-h-[220px] zone-card reveal shadow-md" data-zone="truyen-thong">
+          <h2 class="font-heading text-xl font-semibold text-amber-800 mb-4 text-center">Gia đình Truyền thống</h2>
+          <div id="zone-truyen-thong" class="space-y-2 min-h-[120px]"></div>
+        </div>
+        <!-- Cột Hiện đại -->
+        <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-6 drop-zone min-h-[220px] zone-card reveal shadow-md" data-zone="hien-dai">
+          <h2 class="font-heading text-xl font-semibold text-blue-800 mb-4 text-center">Gia đình Hiện đại</h2>
+          <div id="zone-hien-dai" class="space-y-2 min-h-[120px]"></div>
+        </div>
+      </div>
+
+      <!-- Vùng chứa thẻ (nguồn) - ban đầu hiển thị các thẻ -->
+      <div id="items-pool" class="flex flex-wrap justify-center gap-3 mb-8 reveal">
+        <!-- Các thẻ sẽ được inject bằng JS, thứ tự random -->
+      </div>
+
+      <div class="flex justify-center gap-4 reveal">
+        <button id="btn-check" class="px-8 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105">
+          <i class="fas fa-check-double mr-2"></i> Kiểm tra
+        </button>
+        <button id="btn-reset" class="px-8 py-3 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-xl transition hover:scale-105">
+          <i class="fas fa-redo mr-2"></i> Làm lại
+        </button>
+      </div>
+
+      <!-- Khu vực hiển thị kết quả / giải thích sai -->
+      <div id="result-area" class="mt-8 hidden"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER (3 cột + copyright) -->
+  <footer class="bg-[#F8F9FA] text-gray-700 pt-12 pb-8 px-4 mt-16 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">MLN131</h3>
+          <p class="text-sm leading-relaxed text-gray-600">Nền tảng học tập tương tác về vấn đề gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội — giúp sinh viên nắm vững thiết chế gia đình, chức năng và phương hướng xây dựng.</p>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên kết nhanh</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition">Trang chủ</a></li>
+            <li><a href="learn.html" class="hover:text-primary transition">Nội dung</a></li>
+            <li><a href="game.html" class="hover:text-primary transition">Trò chơi</a></li>
+            <li><a href="quiz.html" class="hover:text-primary transition">Trắc nghiệm</a></li>
+            <li><a href="commitment.html" class="hover:text-primary transition">Cam kết AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên hệ</h3>
+          <div class="flex gap-3">
+            <a href="mailto:support@example.edu.vn" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-600 pt-6">© 2026 MLN131. Dành cho sinh viên Việt Nam ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dữ liệu: id -> { text, correctZone: 'truyen-thong' | 'hien-dai', explanation (khi đặt sai) }
+    const itemsData = [
+      { id: '1', text: 'Kinh tế tự cung tự cấp', correctZone: 'truyen-thong', explanation: 'Gia đình truyền thống gắn với mô hình kinh tế tự cung tự cấp; thời kỳ quá độ chuyển sang kinh tế hàng hóa.' },
+      { id: '2', text: 'Gia đình hạt nhân', correctZone: 'hien-dai', explanation: 'Gia đình đơn (hạt nhân - 2 thế hệ) ngày càng phổ biến trong xã hội hiện đại, thay thế dần mô hình đa thế hệ.' },
+      { id: '3', text: 'Sinh con chủ động', correctZone: 'hien-dai', explanation: 'Trong bối cảnh hiện đại, sinh con mang tính chủ động, tự giác hơn; mức sinh giảm, không còn áp lực nặng nề phải có con trai.' },
+      { id: '4', text: 'Quan hệ gia trưởng', correctZone: 'truyen-thong', explanation: 'Quan hệ gia trưởng là đặc trưng của gia đình truyền thống; gia đình hiện đại bình đẳng hơn trong phân công lao động và quyết định.' },
+      { id: '5', text: 'Bình đẳng giới', correctZone: 'hien-dai', explanation: 'Bình đẳng nam nữ được đề cao trong gia đình hiện đại, giảm vấn nạn trọng nam khinh nữ.' },
+      { id: '6', text: 'Giáo dục nhà trường lấn át', correctZone: 'hien-dai', explanation: 'Giáo dục xã hội (nhà trường, truyền thông) đang lấn át là đặc điểm thời hiện đại; vai trò giáo dục của gia đình có xu hướng giảm.' },
+      { id: '7', text: 'Đa thế hệ sống chung', correctZone: 'truyen-thong', explanation: 'Gia đình truyền thống thường 3–4 thế hệ cùng nhà; hiện đại chuyển sang quy mô thu nhỏ (2 thế hệ).' },
+      { id: '8', text: 'Trọng nam khinh nữ', correctZone: 'truyen-thong', explanation: 'Tư tưởng trọng nam khinh nữ gắn với truyền thống; gia đình hiện đại đề cao bình đẳng nam nữ.' },
+      { id: '9', text: 'Ly hôn, sống thử gia tăng', correctZone: 'hien-dai', explanation: 'Ly hôn, ly thân, sống thử là hiện tượng gia tăng trong bối cảnh hiện đại, phản ánh biến đổi quan hệ vợ chồng.' },
+      { id: '10', text: 'Hôn nhân do cha mẹ sắp đặt', correctZone: 'truyen-thong', explanation: 'Truyền thống thường có sự sắp đặt của gia đình; hiện đại tự do lựa chọn bạn đời hơn.' },
+      { id: '11', text: 'Vai trò giáo dục chủ yếu từ gia đình', correctZone: 'truyen-thong', explanation: 'Gia đình truyền thống là "trường học đầu tiên" chủ yếu; hiện đại giáo dục xã hội lấn át.' },
+      { id: '12', text: 'Đơn vị tình cảm (ít chức năng kinh tế)', correctZone: 'hien-dai', explanation: 'Gia đình hiện đại chuyển từ đơn vị kinh tế sang đơn vị tình cảm; truyền thống gắn chặt với sản xuất.' },
+    ];
+
+    const zoneIds = ['truyen-thong', 'hien-dai'];
+    let placements = {}; // itemId -> zoneId (sau khi kéo thả)
+
+    function createItemEl(item) {
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 bg-white border border-gray-300 rounded-lg shadow-sm cursor-grab active:cursor-grabbing text-sm font-medium text-gray-800 draggable-item';
+      el.dataset.itemId = item.id;
+      el.draggable = true;
+      el.textContent = item.text;
+      el.addEventListener('dragstart', handleDragStart);
+      el.addEventListener('dragend', handleDragEnd);
+      return el;
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.dataset.itemId);
+      e.target.classList.add('item-dragging');
+    }
+    function handleDragEnd(e) {
+      e.target.classList.remove('item-dragging');
+      document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+    }
+
+    function initZones() {
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        const zoneId = zone.dataset.zone;
+        const box = zone.querySelector('[id^="zone-"]');
+        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const itemId = e.dataTransfer.getData('text/plain');
+          if (!itemId) return;
+          const item = itemsData.find(i => i.id === itemId);
+          if (!item) return;
+          placements[itemId] = zoneId;
+          const existing = document.querySelector(`[data-item-id="${itemId}"]`);
+          if (existing && existing.parentNode !== box) existing.remove();
+          const clone = createItemEl(item);
+          box.appendChild(clone);
+        });
+      });
+    }
+
+    function renderPool() {
+      const pool = document.getElementById('items-pool');
+      pool.innerHTML = '';
+      const shuffled = [...itemsData].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        const el = createItemEl(item);
+        pool.appendChild(el);
+      });
+    }
+
+    function resetGame() {
+      placements = {};
+      document.getElementById('zone-truyen-thong').innerHTML = '';
+      document.getElementById('zone-hien-dai').innerHTML = '';
+      document.getElementById('result-area').classList.add('hidden');
+      document.getElementById('result-area').innerHTML = '';
+      renderPool();
+    }
+
+    document.getElementById('btn-reset').addEventListener('click', resetGame);
+
+    document.getElementById('btn-check').addEventListener('click', () => {
+      const resultArea = document.getElementById('result-area');
+      resultArea.classList.remove('hidden');
+      resultArea.innerHTML = '';
+
+      let allCorrect = true;
+      const wrongItems = [];
+
+      itemsData.forEach(item => {
+        const userZone = placements[item.id];
+        const correct = userZone === item.correctZone;
+        const card = document.querySelector(`[data-item-id="${item.id}"]`);
+        if (card) {
+          card.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+          if (correct) {
+            card.classList.add('bg-green-100', 'border-green-500');
+          } else {
+            card.classList.add('bg-red-100', 'border-red-500');
+            allCorrect = false;
+            wrongItems.push(item);
+          }
+        }
+      });
+
+      if (allCorrect) {
+        resultArea.innerHTML = '<div class="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800 text-center"><i class="fas fa-check-circle text-2xl mb-2"></i><p class="font-semibold">Chúc mừng! Bạn đã xếp đúng tất cả.</p></div>';
+      } else {
+        let html = '<div class="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800"><p class="font-semibold mb-3"><i class="fas fa-times-circle mr-2"></i>Một số thẻ chưa đúng. Lý do:</p><ul class="space-y-2 text-sm">';
+        wrongItems.forEach(item => {
+          html += `<li class="pl-4 border-l-2 border-red-300"><strong>${item.text}:</strong> ${item.explanation}</li>`;
+        });
+        html += '</ul></div>';
+        resultArea.innerHTML = html;
+      }
+    });
+
+    initZones();
+    renderPool();
+
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 60) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>

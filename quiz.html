@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Gia đình trong thời kỳ quá độ | Triết học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#B91C1C', 'primary-dark': '#991B1B' },
+          fontFamily: { heading: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .logo-brand { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem 0.5rem 0.5rem; margin: -0.5rem 0 -0.5rem -1rem; background: transparent; border-radius: 0 0.5rem 0.5rem 0; text-decoration: none; color: #fff; }
+    .logo-brand:hover { color: #fff; }
+    .logo-brand .logo-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+    .logo-brand .logo-text { text-align: left; line-height: 1.25; }
+    .logo-brand .logo-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .logo-brand .logo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 400; margin-top: 0.1rem; }
+    .nav-link { color: #fff; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s ease, color 0.2s ease; }
+    .nav-link:hover { background: rgba(253, 224, 71, 0.95); color: #1a1a1a; }
+    .nav-link.nav-active { background: #FDB813; color: #1a1a1a; }
+    .option { transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+    .option:hover { background: #fef2f2; transform: translateX(4px); }
+    .option.selected { border-color: #B91C1C !important; border-width: 2px; background: #fef2f2; box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2); }
+    .option.selected .radio-circle { background: #B91C1C !important; border-color: #B91C1C !important; }
+    .option.selected .radio-circle .check-icon { display: block !important; color: white !important; }
+    .option.correct { border-color: #16a34a; background: #f0fdf4; }
+    .option.wrong { border-color: #dc2626; background: #fef2f2; }
+    .info-dot { background: #B91C1C; }
+    /* Timer + tracking 15 câu */
+    #timer-display { font-variant-numeric: tabular-nums; }
+    .q-dot { width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; border-width: 2px; font-size: 0.875rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    .q-dot:hover { transform: translateY(-1px); }
+    .q-dot-unanswered { border-color: #e5e7eb; background: #fff; color: #4b5563; }
+    .q-dot-answered { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .q-dot-current { border-color: #B91C1C; box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.3); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white text-gray-800 antialiased">
+  <!-- NAVBAR: đỏ đậm, hover/active vàng nổi bật -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#7f1d1d] border-b-2 border-[#991b1b] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="logo-brand">
+          <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+          <span class="logo-text">
+            <span class="logo-title font-heading">MLN131</span>
+            <span class="logo-sub block">Gia đình trong thời kỳ quá độ lên XHCN</span>
+          </span>
+        </a>
+        <div class="flex gap-1 sm:gap-2 text-sm sm:text-base">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="learn.html" class="nav-link">Nội dung</a>
+          <a href="game.html" class="nav-link">Trò chơi</a>
+          <a href="quiz.html" class="nav-link nav-active">Trắc nghiệm</a>
+          <a href="commitment.html" class="nav-link">Cam kết AI</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-20 px-4">
+    <!-- ========== MÀN HÌNH GIỚI THIỆU QUIZ (nhấn Bắt đầu mới vào bài) ========== -->
+    <div id="quiz-intro" class="max-w-2xl mx-auto text-center">
+      <div class="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-brain text-4xl text-primary"></i>
+      </div>
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Quiz Kiểm tra Kiến thức</h1>
+      <p class="text-lg text-gray-600 mb-10">15 câu hỏi trắc nghiệm về Gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội</p>
+
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-6 sm:p-8 text-left mb-10">
+        <h2 class="font-heading text-xl font-bold text-gray-900 mb-6">Thông tin Quiz</h2>
+        <ul class="space-y-5">
+          <li class="flex gap-4">
+            <span class="info-dot w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-info text-white text-xs"></i></span>
+            <div>
+              <p class="font-semibold text-gray-900">Số câu hỏi: 15 câu</p>
+              <p class="text-gray-600 text-sm">Bao gồm 7 phần nội dung học tập</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="info-dot w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-info text-white text-xs"></i></span>
+            <div>
+              <p class="font-semibold text-gray-900">Thời gian: 15 phút</p>
+              <p class="text-gray-600 text-sm">Hết 15 phút hệ thống sẽ tự động nộp bài; câu chưa chọn sẽ tính là sai.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="info-dot w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-info text-white text-xs"></i></span>
+            <div>
+              <p class="font-semibold text-gray-900">Điểm đạt: 70%</p>
+              <p class="text-gray-600 text-sm">Cần trả lời đúng ít nhất 11/15 câu</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="info-dot w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-info text-white text-xs"></i></span>
+            <div>
+              <p class="font-semibold text-gray-900">Giải thích chi tiết</p>
+              <p class="text-gray-600 text-sm">Sau khi nộp bài, các câu sai sẽ có đáp án và giải thích rõ ràng</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button id="btn-start-quiz" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition">
+          <i class="fas fa-play"></i> Bắt đầu làm Quiz
+        </button>
+        <a href="learn.html" class="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary font-semibold px-8 py-4 rounded-xl hover:bg-primary/10 transition">
+          <i class="fas fa-book-open"></i> Ôn lại bài học
+        </a>
+      </div>
+    </div>
+
+    <!-- ========== KHU VỰC LÀM BÀI (ẩn cho đến khi nhấn Bắt đầu) ========== -->
+    <div id="quiz-area" class="max-w-5xl mx-auto hidden">
+      <div class="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,1.4fr)] gap-8 items-start">
+        <div>
+          <h1 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center lg:text-left">Bài trắc nghiệm</h1>
+          <p class="text-center lg:text-left text-gray-600 mb-8">Chủ đề: Gia đình trong thời kỳ quá độ lên CNXH — 15 câu</p>
+
+          <div class="mb-8">
+            <div class="flex justify-between text-base text-gray-600 mb-1">
+              <span>Câu <span id="current-q">1</span> / 15</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="h-2.5 bg-gray-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-primary transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="quiz-container">
+            <div id="question-list" class="space-y-10"></div>
+            <div class="mt-10 flex justify-between">
+              <button id="btn-prev" class="px-6 py-3 border-2 border-gray-300 rounded-xl text-gray-700 hover:bg-gray-100 transition hidden font-medium">
+                <i class="fas fa-arrow-left mr-2"></i> Câu trước
+              </button>
+              <button id="btn-next" class="px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl transition ml-auto font-medium">
+                Câu tiếp <i class="fas fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="submit-area" class="mt-8 text-center hidden">
+            <button id="btn-submit" class="px-8 py-4 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl shadow-lg transition">
+              <i class="fas fa-paper-plane mr-2"></i> Nộp bài
+            </button>
+          </div>
+        </div>
+
+        <!-- Bảng tracking câu hỏi + thời gian -->
+        <aside class="bg-white rounded-2xl shadow-md border border-gray-100 p-5 lg:p-6">
+          <h2 class="font-heading font-bold text-lg text-gray-900 mb-3 flex items-center gap-2">
+            <i class="fas fa-stopwatch text-primary"></i> Thời gian làm bài
+          </h2>
+          <p id="timer-display" class="text-3xl font-bold text-primary text-center mb-1">15:00</p>
+          <p class="text-xs text-center text-gray-500 mb-5">Hết thời gian hệ thống sẽ tự động nộp bài.</p>
+
+          <h3 class="font-heading font-semibold text-sm text-gray-900 mb-2">Theo dõi câu hỏi</h3>
+          <div id="question-tracker" class="flex flex-wrap gap-2 mb-2"></div>
+          <p class="text-xs text-gray-500">Ô tròn sáng màu xanh: đã chọn đáp án. Ô viền đỏ: đang xem. Bấm vào để nhảy tới câu tương ứng.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ========== KẾT QUẢ + GIẢI THÍCH CÂU SAI ========== -->
+    <div id="result-panel" class="max-w-3xl mx-auto hidden">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden">
+        <div class="bg-primary text-white p-8 text-center">
+          <h2 class="font-heading text-2xl font-bold mb-2">Kết quả Quiz</h2>
+          <p id="result-score" class="text-3xl font-bold"></p>
+          <p id="result-desc" class="opacity-90 mt-1"></p>
+        </div>
+        <div class="p-6 sm:p-8">
+          <div id="wrong-answers-list" class="space-y-6"></div>
+          <div class="flex flex-wrap gap-4 justify-center mt-8 pt-6 border-t border-gray-200">
+            <a href="quiz.html" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-xl transition">Làm lại</a>
+            <a href="learn.html" class="px-6 py-3 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary/10 transition">Về trang học</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#F8F9FA] text-gray-700 pt-12 pb-8 px-4 mt-16 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">MLN131</h3>
+          <p class="text-sm leading-relaxed text-gray-600">Nền tảng học tập tương tác về vấn đề gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội.</p>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên kết nhanh</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-primary transition">Trang chủ</a></li>
+            <li><a href="learn.html" class="hover:text-primary transition">Nội dung</a></li>
+            <li><a href="game.html" class="hover:text-primary transition">Trò chơi</a></li>
+            <li><a href="quiz.html" class="hover:text-primary transition">Trắc nghiệm</a></li>
+            <li><a href="commitment.html" class="hover:text-primary transition">Cam kết AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-lg text-gray-900 mb-3">Liên hệ</h3>
+          <div class="flex gap-3">
+            <a href="mailto:support@example.edu.vn" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition" title="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-gray-600 pt-6">© 2026 MLN131. Dành cho sinh viên Việt Nam ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    const questions = [
+      { q: 'Theo bài học, gia đình được xem là gì về mặt triết học?', options: ['Một thiết chế xã hội đặc thù, điều kiện tồn tại của xã hội loài người', 'Chỉ là đơn vị kinh tế nhỏ', 'Một tổ chức tạm thời có thể thay thế bởi cộng đồng', 'Chỉ có vai trò giáo dục'], correct: 0, explanation: 'Gia đình là thiết chế xã hội đặc thù, thực hiện chức năng quan trọng mà không cộng đồng nào thay thế hoàn toàn; về mặt triết học là điều kiện tồn tại của xã hội loài người.' },
+      { q: 'Chức năng nào của gia đình được xem là đặc thù nhất?', options: ['Chức năng kinh tế', 'Chức năng tái sản xuất ra con người', 'Chức năng tổ chức tiêu dùng', 'Chức năng giải trí'], correct: 1, explanation: 'Chức năng tái sản xuất ra con người là đặc thù nhất, không cộng đồng nào thay thế được; duy trì nòi giống, đáp ứng nhu cầu tâm-sinh lý và cung cấp sức lao động.' },
+      { q: 'Mục đích của chức năng tái sản xuất ra con người KHÔNG bao gồm?', options: ['Duy trì nòi giống', 'Đáp ứng nhu cầu tâm - sinh lý', 'Cung cấp sức lao động cho xã hội', 'Thay thế hoàn toàn nhà trường'], correct: 3, explanation: 'Tái sản xuất nhằm duy trì nòi giống, đáp ứng nhu cầu tâm-sinh lý và cung cấp sức lao động. Nhà trường có chức năng giáo dục riêng, gia đình không thay thế nhà trường.' },
+      { q: 'Gia đình được ví là "trường học đầu tiên" trong chức năng nào?', options: ['Chức năng kinh tế', 'Chức năng nuôi dưỡng, giáo dục', 'Chức năng tái sản xuất', 'Chức năng thỏa mãn tâm sinh lý'], correct: 1, explanation: 'Chức năng nuôi dưỡng, giáo dục: gia đình là trường học đầu tiên, chịu trách nhiệm nuôi dưỡng, dạy dỗ con cái và hình thành nhân cách, đạo đức, lối sống.' },
+      { q: 'Chức năng kinh tế và tổ chức tiêu dùng của gia đình bao gồm?', options: ['Chỉ tiêu dùng, không sản xuất', 'Tham gia sản xuất và tái sản xuất của cải vật chất và sức lao động', 'Chỉ phục vụ nhu cầu tinh thần', 'Chỉ trong nông thôn'], correct: 1, explanation: 'Gia đình tham gia sản xuất và tái sản xuất của cải vật chất và sức lao động, đảm bảo đời sống vật chất, tinh thần và là đơn vị tiêu dùng cơ bản của xã hội.' },
+      { q: 'Chức năng thỏa mãn nhu cầu tâm sinh lý, tình cảm của gia đình thể hiện ở?', options: ['Chỉ chăm sóc trẻ em', 'Đảm bảo cân bằng tâm lý, chăm sóc người già và trẻ em, là chỗ dựa tinh thần', 'Chỉ là nơi chia sẻ vật chất', 'Chỉ ở gia đình đa thế hệ'], correct: 1, explanation: 'Chức năng này đảm bảo cân bằng tâm lý, chăm sóc người già và trẻ em, là chỗ dựa tinh thần vững chắc và nơi chia sẻ tình cảm đặc biệt.' },
+      { q: 'Cấu trúc gia đình hiện nay đang có xu hướng?', options: ['Gia đình đa thế hệ (3-4 thế hệ) ngày càng phổ biến', 'Gia đình đơn (hạt nhân - 2 thế hệ) ngày càng phổ biến', 'Chỉ thay đổi ở nông thôn', 'Không thay đổi so với truyền thống'], correct: 1, explanation: 'Gia đình đơn (hạt nhân - 2 thế hệ) ngày càng phổ biến ở cả đô thị và nông thôn, thay thế dần mô hình truyền thống đa thế hệ.' },
+      { q: 'Mặt tích cực của sự biến đổi gia đình hiện nay là?', options: ['Tăng trọng nam khinh nữ', 'Bình đẳng nam nữ được đề cao, giảm trọng nam khinh nữ, tôn trọng quyền riêng tư', 'Quan hệ thế hệ gắn kết hơn', 'Không có tích cực'], correct: 1, explanation: 'Mặt tích cực gồm bình đẳng nam nữ được đề cao, giảm vấn nạn trọng nam khinh nữ, tôn trọng quyền riêng tư.' },
+      { q: 'Thách thức của gia đình hiện nay KHÔNG bao gồm?', options: ['Khoảng cách tinh thần tăng', 'Thiếu sự gắn kết thế hệ, quan hệ lỏng lẻo hơn', 'Cá nhân dễ khép kín cảm xúc', 'Bình đẳng giới quá cao'], correct: 3, explanation: 'Thách thức là khoảng cách tinh thần tăng, thiếu gắn kết thế hệ, quan hệ lỏng lẻo, cá nhân khép kín. Bình đẳng giới là mặt tích cực, không phải thách thức.' },
+      { q: 'Về tái sản xuất trong thời kỳ hiện đại, bài học nêu?', options: ['Sinh con bắt buộc theo áp lực gia đình', 'Sinh con mang tính chủ động, tự giác hơn; mức sinh giảm; không còn áp lực nặng nề phải có con trai', 'Chỉ gia đình nông thôn mới sinh con', 'Nhà nước quyết định hoàn toàn'], correct: 1, explanation: 'Sinh con mang tính chủ động, tự giác hơn; mức sinh giảm; không còn áp lực nặng nề phải có con trai.' },
+      { q: 'Kinh tế gia đình trong thời kỳ quá độ chuyển từ?', options: ['Kinh tế hàng hóa sang tự cung tự cấp', 'Kinh tế tự cung tự cấp sang kinh tế hàng hóa; trở thành bộ phận quan trọng của kinh tế thị trường', 'Không có sự chuyển đổi', 'Chỉ ở đô thị'], correct: 1, explanation: 'Gia đình chuyển từ kinh tế tự cung tự cấp sang kinh tế hàng hóa và trở thành bộ phận quan trọng của kinh tế thị trường.' },
+      { q: 'Về giáo dục, bài học nhận định?', options: ['Gia đình ngày càng đóng vai trò chủ đạo', 'Giáo dục xã hội (nhà trường, truyền thông) đang lấn át; vai trò gia đình có xu hướng giảm', 'Nhà trường và gia đình không liên quan', 'Chỉ giáo dục ở nông thôn thay đổi'], correct: 1, explanation: 'Giáo dục xã hội (nhà trường, truyền thông) đang lấn át; vai trò giáo dục của gia đình có xu hướng giảm do tác động tiêu cực và tệ nạn xã hội.' },
+      { q: 'Quan hệ vợ chồng hiện nay có đặc điểm?', options: ['Chỉ bình đẳng, không có vấn đề', 'Bình đẳng hơn trong phân công lao động và quyết định; tỷ lệ ly hôn, ly thân, sống thử, ngoại tình gia tăng', 'Hoàn toàn gia trưởng', 'Không thay đổi so với truyền thống'], correct: 1, explanation: 'Quan hệ vợ chồng bình đẳng hơn nhưng tỷ lệ ly hôn, ly thân, sống thử, ngoại tình gia tăng; xuất hiện đa dạng về vai trò người làm chủ.' },
+      { q: 'Quan hệ thế hệ hiện nay?', options: ['Không có mâu thuẫn', 'Xuất hiện mâu thuẫn giữa giá trị truyền thống (người già) và giá trị hiện đại (người trẻ)', 'Chỉ người trẻ quyết định', 'Chỉ ở đô thị'], correct: 1, explanation: 'Xuất hiện mâu thuẫn giữa giá trị truyền thống (người già) và giá trị hiện đại (người trẻ) trong lối sống và định hướng.' },
+      { q: 'Phương hướng xây dựng gia đình theo bài học KHÔNG bao gồm?', options: ['Tăng cường sự lãnh đạo của Đảng, nâng cao nhận thức về vai trò gia đình', 'Đẩy mạnh phát triển kinh tế - xã hội, nâng cao đời sống vật chất gia đình', 'Kế thừa giá trị tốt đẹp truyền thống, tiếp thu tiến bộ nhân loại', 'Giảm vai trò của mô hình "Gia đình văn hóa"'], correct: 3, explanation: 'Phương hướng gồm: lãnh đạo của Đảng, phát triển kinh tế-xã hội, kế thừa truyền thống và tiếp tục xây dựng mô hình Gia đình văn hóa — không có việc giảm vai trò Gia đình văn hóa.' }
+    ];
+
+    const total = questions.length;
+    let currentIndex = 0;
+    let answers = {};
+    let timeLeft = 15 * 60; // 15 phút (giây)
+    let timerId = null;
+
+    const quizIntro = document.getElementById('quiz-intro');
+    const quizArea = document.getElementById('quiz-area');
+    const resultPanel = document.getElementById('result-panel');
+    const btnStartQuiz = document.getElementById('btn-start-quiz');
+    const questionListEl = document.getElementById('question-list');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const submitArea = document.getElementById('submit-area');
+    const btnSubmit = document.getElementById('btn-submit');
+    const currentQEl = document.getElementById('current-q');
+    const progressPct = document.getElementById('progress-pct');
+    const progressBar = document.getElementById('progress-bar');
+    const resultScore = document.getElementById('result-score');
+    const resultDesc = document.getElementById('result-desc');
+    const wrongAnswersList = document.getElementById('wrong-answers-list');
+    const timerDisplay = document.getElementById('timer-display');
+    const trackerEl = document.getElementById('question-tracker');
+
+    btnStartQuiz.addEventListener('click', () => {
+      quizIntro.classList.add('hidden');
+      quizArea.classList.remove('hidden');
+      renderQuestions();
+      renderTrackerDots();
+      bindOptions();
+      showQuestion(0);
+      startTimer();
+    });
+
+    function renderQuestions() {
+      questionListEl.innerHTML = '';
+      questions.forEach((q, i) => {
+        const section = document.createElement('div');
+        section.className = 'question-block ' + (i === 0 ? '' : 'hidden');
+        section.dataset.index = i;
+        section.innerHTML = `
+          <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 sm:p-8">
+            <p class="font-semibold text-gray-900 mb-4 text-lg">Câu ${i + 1}. ${q.q}</p>
+            <div class="space-y-3">
+              ${q.options.map((opt, j) => `
+                <label class="option flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl cursor-pointer transition text-base">
+                  <input type="radio" name="q-${i}" value="${j}" class="sr-only option-input">
+                  <span class="radio-circle w-7 h-7 rounded-full border-2 border-gray-400 flex items-center justify-center flex-shrink-0 bg-gray-100"><i class="fas fa-check text-xs hidden check-icon"></i></span>
+                  <span class="option-text">${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        questionListEl.appendChild(section);
+      });
+    }
+
+    function bindOptions() {
+      questionListEl.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', function () {
+          const block = this.closest('.question-block');
+          const idx = parseInt(block.dataset.index, 10);
+          const input = this.querySelector('.option-input');
+          input.checked = true;
+          answers[idx] = parseInt(input.value, 10);
+          block.querySelectorAll('.option').forEach(o => {
+            o.classList.remove('selected');
+            o.querySelector('.check-icon').classList.add('hidden');
+          });
+          this.classList.add('selected');
+          this.querySelector('.check-icon').classList.remove('hidden');
+
+          updateTrackerDots();
+        });
+      });
+    }
+
+    function showQuestion(index) {
+      questionListEl.querySelectorAll('.question-block').forEach((el, i) => {
+        el.classList.toggle('hidden', i !== index);
+      });
+      currentIndex = index;
+      currentQEl.textContent = index + 1;
+      progressBar.style.width = ((index + 1) / total * 100) + '%';
+      progressPct.textContent = Math.round((index + 1) / total * 100) + '%';
+      btnPrev.classList.toggle('hidden', index === 0);
+      if (index === total - 1) {
+        btnNext.classList.add('hidden');
+        submitArea.classList.remove('hidden');
+      } else {
+        btnNext.classList.remove('hidden');
+        submitArea.classList.add('hidden');
+      }
+
+      // cập nhật trạng thái ô tròn đang xem
+      updateTrackerDots();
+    }
+
+    btnPrev.addEventListener('click', () => showQuestion(Math.max(currentIndex - 1, 0)));
+    btnNext.addEventListener('click', () => showQuestion(Math.min(currentIndex + 1, total - 1)));
+
+    btnSubmit.addEventListener('click', () => {
+      submitQuiz(false);
+    });
+
+    function startTimer() {
+      timeLeft = 15 * 60;
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          timeLeft = 0;
+          updateTimerDisplay();
+          submitQuiz(true);
+        } else {
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      timerDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function renderTrackerDots() {
+      trackerEl.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-dot q-dot-unanswered';
+        btn.dataset.index = i;
+        btn.textContent = i + 1;
+        btn.addEventListener('click', () => {
+          showQuestion(i);
+        });
+        trackerEl.appendChild(btn);
+      }
+      updateTimerDisplay();
+      updateTrackerDots();
+    }
+
+    function updateTrackerDots() {
+      if (!trackerEl) return;
+      const dots = trackerEl.querySelectorAll('.q-dot');
+      dots.forEach(dot => {
+        const idx = parseInt(dot.dataset.index, 10);
+        dot.classList.remove('q-dot-unanswered', 'q-dot-answered', 'q-dot-current');
+        if (answers[idx] !== undefined) {
+          dot.classList.add('q-dot-answered');
+        } else {
+          dot.classList.add('q-dot-unanswered');
+        }
+        if (idx === currentIndex) {
+          dot.classList.add('q-dot-current');
+        }
+      });
+    }
+
+    function submitQuiz(isAuto) {
+      if (!isAuto && Object.keys(answers).length < total) {
+        alert('Bạn chưa trả lời đủ ' + total + ' câu. Vui lòng trả lời hết trước khi nộp bài.');
+        return;
+      }
+
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+
+      let score = 0;
+      const wrong = [];
+      questions.forEach((q, i) => {
+        const userAns = answers[i];
+        if (userAns === q.correct) score++;
+        else wrong.push({ index: i, question: q, userAnswer: userAns });
+      });
+      const pct = Math.round((score / total) * 100);
+      const pass = pct >= 70;
+
+      resultScore.textContent = score + '/' + total + ' câu đúng (' + pct + '%)';
+      resultDesc.textContent = pass ? 'Chúc mừng bạn đã đạt yêu cầu!' : 'Bạn cần ôn lại bài và làm lại để đạt ít nhất 70%.';
+
+      wrongAnswersList.innerHTML = '';
+      if (wrong.length > 0) {
+        wrongAnswersList.innerHTML = '<h3 class="font-heading font-bold text-lg text-gray-900 mb-4">Giải thích các câu sai</h3>';
+        wrong.forEach(({ index, question, userAnswer }) => {
+          const correctOpt = question.options[question.correct];
+          const userOpt = (typeof userAnswer === 'number') ? question.options[userAnswer] : 'Không chọn đáp án nào';
+          const div = document.createElement('div');
+          div.className = 'p-4 rounded-xl bg-red-50 border border-red-100';
+          div.innerHTML = `
+            <p class="font-semibold text-gray-900 mb-1">Câu ${index + 1}. ${question.q}</p>
+            <p class="text-red-700 text-sm mb-1">Bạn chọn: ${userOpt}</p>
+            <p class="text-green-700 text-sm font-medium mb-2">Đáp án đúng: ${correctOpt}</p>
+            <p class="text-gray-700 text-sm"><strong>Giải thích:</strong> ${question.explanation}</p>
+          `;
+          wrongAnswersList.appendChild(div);
+        });
+      } else {
+        wrongAnswersList.innerHTML = '<p class="text-gray-600 text-center py-4">Bạn đã trả lời đúng tất cả các câu. Xuất sắc!</p>';
+      }
+
+      quizArea.classList.add('hidden');
+      resultPanel.classList.remove('hidden');
+      resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
